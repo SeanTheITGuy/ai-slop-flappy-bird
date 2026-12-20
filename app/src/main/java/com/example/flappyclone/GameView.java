@@ -83,6 +83,7 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback, Run
     private final Handler uiHandler = new Handler(Looper.getMainLooper());
     private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint panelTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Rect srcRect = new Rect();
     private final Rect dstRect = new Rect();
 
@@ -100,6 +101,10 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback, Run
         shadowPaint.setColor(Color.argb(160, 0, 0, 0));
         shadowPaint.setTypeface(Typeface.DEFAULT_BOLD);
         shadowPaint.setTextAlign(Paint.Align.CENTER);
+        // Dark text for the light game-over panel (white text was invisible on it).
+        panelTextPaint.setColor(Color.rgb(60, 45, 20));
+        panelTextPaint.setTypeface(Typeface.DEFAULT_BOLD);
+        panelTextPaint.setTextAlign(Paint.Align.CENTER);
     }
 
     private void loadAssets() {
@@ -356,7 +361,11 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback, Run
     }
 
     private void drawText(Canvas c, String text, float x, float y, float sizePx, boolean shadow) {
-        Paint p = shadow ? shadowPaint : textPaint;
+        drawText(c, text, x, y, sizePx, shadow, false);
+    }
+
+    private void drawText(Canvas c, String text, float x, float y, float sizePx, boolean shadow, boolean panel) {
+        Paint p = shadow ? shadowPaint : (panel ? panelTextPaint : textPaint);
         p.setTextSize(sizePx);
         if (shadow) c.drawText(text, x, y + sizePx * 0.08f, p);
         else c.drawText(text, x, y, p);
@@ -397,7 +406,7 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback, Run
             c.drawBitmap(panel, srcRect, dstRect, null);
         }
         drawText(c, "GAME OVER", getWidth() / 2f, py + 90 * density, 56 * density, true);
-        drawText(c, "GAME OVER", getWidth() / 2f, py + 90 * density, 56 * density, false);
+        drawText(c, "GAME OVER", getWidth() / 2f, py + 90 * density, 56 * density, false, true);
         if (medal != null && score >= 10) {
             float ms = 90 * density;
             dstRect.set((int) (px + 40 * density), (int) (py + 130 * density), (int) (px + 40 * density + ms), (int) (py + 130 * density + ms));
@@ -405,13 +414,13 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback, Run
             c.drawBitmap(medal, srcRect, dstRect, null);
         }
         drawText(c, "Score", px + pw * 0.62f, py + 150 * density, 32 * density, true);
-        drawText(c, "Score", px + pw * 0.62f, py + 150 * density, 32 * density, false);
+        drawText(c, "Score", px + pw * 0.62f, py + 150 * density, 32 * density, false, true);
         drawText(c, String.valueOf(score), px + pw * 0.62f, py + 205 * density, 52 * density, true);
-        drawText(c, String.valueOf(score), px + pw * 0.62f, py + 205 * density, 52 * density, false);
+        drawText(c, String.valueOf(score), px + pw * 0.62f, py + 205 * density, 52 * density, false, true);
         drawText(c, "Best", px + pw * 0.62f, py + 260 * density, 32 * density, true);
-        drawText(c, "Best", px + pw * 0.62f, py + 260 * density, 32 * density, false);
+        drawText(c, "Best", px + pw * 0.62f, py + 260 * density, 32 * density, false, true);
         drawText(c, String.valueOf(bestScore), px + pw * 0.62f, py + 315 * density, 52 * density, true);
-        drawText(c, String.valueOf(bestScore), px + pw * 0.62f, py + 315 * density, 52 * density, false);
+        drawText(c, String.valueOf(bestScore), px + pw * 0.62f, py + 315 * density, 52 * density, false, true);
         drawText(c, "Tap to play again", getWidth() / 2f, py + ph + 70 * density, 36 * density, true);
         drawText(c, "Tap to play again", getWidth() / 2f, py + ph + 70 * density, 36 * density, false);
     }

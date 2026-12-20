@@ -25,7 +25,11 @@ NOT INTENDED FOR PUBLIC CONSUMPTION. This is entirely a test of AI coding, the g
   - The render thread now sleeps for the remainder of each frame budget after update()/draw() instead of busy-spinning.
   - Switched loop timing from SystemClock.uptimeMillis() to System.nanoTime().
   - Retained the dt clamp at 0.033f so physics do not jump if a frame overruns.
-  
+- Game-over screen text contrast
+  - Added a dedicated dark `panelTextPaint` (dark brown, bold, centered) for text drawn on the light game-over panel.
+  - "GAME OVER", "Score", score, "Best", and best score now use the dark paint instead of the white `textPaint`, which was invisible on the white panel.
+  - "Tap to play again" (drawn below the panel on the sky) and the in-game/ready-screen text remain white.
+
 ## Features
 - Tap to flap, gravity physics, bird tilts with velocity, 3-frame wing animation
 - Scrolling parallax-style background, tileable ground, capped pipes
