@@ -11,7 +11,6 @@ NOT INTENDED FOR PUBLIC CONSUMPTION. This is entirely a test of AI coding, the g
 - Inference: Local llama.cpp server.
 - Agent harness: Native VS Code Agent mode.
 - Starting point: An empty directory.
-- Initial prompt: The original prompt, verbatim.
 - Human intervention: Installing the Android toolchain, playtesting, reporting bugs and requesting gameplay adjustments.
 - Unexpected agent behaviour: Independently discovering and deploying to a connected Android tablet.
 
