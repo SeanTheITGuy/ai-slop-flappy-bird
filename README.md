@@ -5,6 +5,16 @@ A Flappy Bird-inspired Android game (native Java, `SurfaceView` + `SoundPool`, n
 ## Disclaimer
 NOT INTENDED FOR PUBLIC CONSUMPTION. This is entirely a test of AI coding, the good and the bad, and not meant to be an actual game you play.
 
+## Project Notes
+- Initial Prompt: "Create a flappy bird inspired game for android including all art assets. For this first draft, ask no further questions and make sensible assumptions unless at a critical functionality juncture." 
+- Model: Meta Muse Glimmer 1.5, 30B parameters, Q4_K_S GGUF.
+- Inference: Local llama.cpp server.
+- Agent harness: Native VS Code Agent mode.
+- Starting point: An empty directory.
+- Initial prompt: The original prompt, verbatim.
+- Human intervention: Installing the Android toolchain, playtesting, reporting bugs and requesting gameplay adjustments.
+- Unexpected agent behaviour: Independently discovering and deploying to a connected Android tablet.
+
 ## Features
 - Tap to flap, gravity physics, bird tilts with velocity, 3-frame wing animation
 - Scrolling parallax-style background, tileable ground, capped pipes
