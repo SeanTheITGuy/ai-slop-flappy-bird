@@ -13,7 +13,7 @@ import android.media.AudioAttributes;
 import android.media.SoundPool;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.SystemClock;
+
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
@@ -58,7 +58,8 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback, Run
     private final SurfaceHolder holder;
     private Thread thread;
     private volatile boolean running;
-    private long lastFrameMs;
+    // 60 fps frame budget: 1_000_000_000 / 60 ns.
+    private static final long FRAME_INTERVAL_NS = 16_666_667L;
 
     // Assets
     private Bitmap bg, ground, pipeTop, pipeBottom, medal, playBtn, panel;
@@ -222,13 +223,25 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback, Run
     }
 
     @Override public void run() {
-        lastFrameMs = SystemClock.uptimeMillis();
+        long lastFrameNs = System.nanoTime();
         while (running) {
-            long now = SystemClock.uptimeMillis();
-            float dt = Math.min(0.033f, (now - lastFrameMs) / 1000f);
-            lastFrameMs = now;
+            long nowNs = System.nanoTime();
+            float dt = Math.min(0.033f, (nowNs - lastFrameNs) / 1_000_000_000f);
+            lastFrameNs = nowNs;
             update(dt);
             draw();
+            // Sleep for the remainder of the 16.67ms frame budget so the
+            // loop idles instead of busy-spinning at CPU speed.
+            long elapsedNs = System.nanoTime() - nowNs;
+            long sleepNs = FRAME_INTERVAL_NS - elapsedNs;
+            if (sleepNs > 0) {
+                try {
+                    Thread.sleep(sleepNs / 1_000_000, (int) ((sleepNs % 1_000_000) / 1000));
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
         }
     }
 
