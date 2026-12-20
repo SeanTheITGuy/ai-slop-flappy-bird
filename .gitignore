@@ -1,0 +1,38 @@
+
+# Gradle
+.gradle/
+**/build/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+
+# Local SDK configuration
+local.properties
+
+# Compiled packages
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Native build files
+.cxx/
+.externalNativeBuild/
+
+# Signing keys and secrets
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+
+# Python asset generation
+__pycache__/
+*.pyc
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db
