@@ -1,6 +1,6 @@
 # Flappy Clone
 
-A Flappy Bird-inspired Android game (native Java, `SurfaceView` + `SoundPool`, no third-party game engine).
+A Flappy Bird-inspired Android game (native Java, `SurfaceView` + `SoundPool`, no third-party game engine). 100% locally generated AI slop. No cloud models were harmed in the making of this game.
 
 ## Features
 - Tap to flap, gravity physics, bird tilts with velocity, 3-frame wing animation
