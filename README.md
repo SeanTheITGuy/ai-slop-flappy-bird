@@ -2,6 +2,9 @@
 
 A Flappy Bird-inspired Android game (native Java, `SurfaceView` + `SoundPool`, no third-party game engine). 100% locally generated AI slop. No cloud models were harmed in the making of this game.
 
+## Disclaimer
+NOT INTENDED FOR PUBLIC CONSUMPTION. This is entirely a test of AI coding, the good and the bad, and not meant to be an actual game you play.
+
 ## Features
 - Tap to flap, gravity physics, bird tilts with velocity, 3-frame wing animation
 - Scrolling parallax-style background, tileable ground, capped pipes
