@@ -14,6 +14,18 @@ NOT INTENDED FOR PUBLIC CONSUMPTION. This is entirely a test of AI coding, the g
 - Human intervention: Installing the Android toolchain, playtesting, reporting bugs and requesting gameplay adjustments.
 - Unexpected agent behaviour: Independently discovering and deploying to a connected Android tablet.
 
+## Changes made past initial build/deploy/run
+- Difficulty / first-obstacle fix
+  - Reduced the bird's collision hitbox from 0.85× to 0.72× the bird radius, matching the drawn body sprite (~0.73×) and removing the invisible padding.
+  - Applied the reduced hitbox to both pipe collision and ground collision.
+  - Reduced flap velocity from -620 to -480 dp/s, cutting the rise per flap from ~107 dp to ~64 dp.
+  - Increased the pipe gap from 165 to 175 dp.
+- 60 fps cap
+  - Added a 16,666,667 ns frame budget (FRAME_INTERVAL_NS) to the game loop.
+  - The render thread now sleeps for the remainder of each frame budget after update()/draw() instead of busy-spinning.
+  - Switched loop timing from SystemClock.uptimeMillis() to System.nanoTime().
+  - Retained the dt clamp at 0.033f so physics do not jump if a frame overruns.
+  
 ## Features
 - Tap to flap, gravity physics, bird tilts with velocity, 3-frame wing animation
 - Scrolling parallax-style background, tileable ground, capped pipes
